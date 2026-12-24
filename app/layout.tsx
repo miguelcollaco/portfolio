@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { NAME, SITE_URL, EMAIL, GITHUB, LINKEDIN, TAGLINE, DESCRIPTION } from "@/lib/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
 });
 
@@ -64,7 +64,7 @@ const personJsonLd = {
   "@type": "Person",
   name: NAME,
   url: SITE_URL,
-  image: `${SITE_URL}/opengraph-image`,
+  image: `${SITE_URL}/opengraph-image.jpg`,
   jobTitle: "Software Engineer",
   description: TAGLINE,
   address: {
@@ -122,7 +122,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased transition-colors duration-300`}
+        className={`${schibsted.variable} ${geistMono.variable} antialiased transition-colors duration-300`}
       >
         {children}
         <SpeedInsights />

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     description: "All my links in one place — portfolio, GitHub, LinkedIn, and more.",
     url: "https://miguelcollaco.com/links",
     siteName: "Miguel Collaço",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.jpg"],
     type: "website",
   },
 };

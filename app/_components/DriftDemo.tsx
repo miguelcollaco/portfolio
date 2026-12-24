@@ -206,7 +206,7 @@ export default function DriftDemo() {
     .join(" ");
 
   return (
-    <div ref={rootRef} className="flex flex-col rounded-xl border bg-background/60 p-4 sm:p-5">
+    <div ref={rootRef} className="flex flex-col rounded-lg border bg-card p-4 sm:p-5">
       <div className="flex items-center justify-between gap-3 font-mono text-xs text-muted-foreground">
         <span>sync.simulate()</span>
         <span>{reducedMotion ? "settled instantly" : `${SPEEDUP}× speed`}</span>
@@ -307,14 +307,14 @@ export default function DriftDemo() {
           onClick={() => lag(1.5)}
           className="rounded-lg border bg-secondary px-3 py-1.5 font-mono text-xs text-foreground transition-colors hover:border-primary/50 hover:text-primary"
         >
-          hiccup −1.5 s
+          Hiccup −1.5 s
         </button>
         <button
           type="button"
           onClick={() => lag(5)}
           className="rounded-lg border bg-secondary px-3 py-1.5 font-mono text-xs text-foreground transition-colors hover:border-primary/50 hover:text-primary"
         >
-          stall −5 s
+          Stall −5 s
         </button>
       </div>
     </div>

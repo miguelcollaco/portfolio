@@ -4,7 +4,7 @@ My personal site and portfolio — [miguelcollaco.com](https://miguelcollaco.com
 
 Built with the Next.js App Router and deployed on Vercel. Fully static: every
 route is prerendered at build time, and there is no server runtime beyond
-Vercel's CDN and the OG image generator.
+Vercel's CDN.
 
 ## Stack
 
@@ -21,9 +21,9 @@ Vercel's CDN and the OG image generator.
 
 | Route | Description |
 |---|---|
-| `/` | Portfolio — hero, about, experience, expertise, contact |
+| `/` | Portfolio — hero, projects, experience, about, contact |
 | `/links` | Link-in-bio page |
-| `/opengraph-image` | Generated 1200×630 social card |
+| `/opengraph-image.jpg` | 1200×630 social card |
 | `/sitemap.xml`, `/robots.txt` | Generated from `app/sitemap.ts` and `app/robots.ts` |
 
 ## Getting started
@@ -39,6 +39,7 @@ Open [http://localhost:3000](http://localhost:3000).
 pnpm build   # production build
 pnpm start   # serve the production build
 pnpm lint    # eslint
+pnpm test    # node:test, for the tile wall's gossip logic
 ```
 
 ## Project layout
@@ -49,13 +50,16 @@ app/
   links/            /links route
   layout.tsx        Root layout, metadata, JSON-LD, theme bootstrap
   globals.css       Tailwind theme tokens + reveal animations
-  opengraph-image.tsx
+  opengraph-image.jpg
   robots.ts
   sitemap.ts
 components/
   ui/               shadcn/ui primitives
   icons.tsx         Hand-rolled GitHub / LinkedIn SVGs
-lib/utils.ts        cn() helper
+lib/
+  gossip.mjs         How the hero tiles reach agreement
+  site.ts           Name, links, descriptions
+  utils.ts          cn() helper
 public/             Photo and CV
 ```
 
@@ -80,3 +84,6 @@ form.
 ## License
 
 Code is free to reference. Content, photo, CV, and branding are not.
+`diamond.webp` and `graca.webp` in `public/tiles/` are cropped from photos on Wikimedia
+Commons and stay under CC BY-SA 4.0; sources are linked in the site footer. The camellia
+tiles are public domain.

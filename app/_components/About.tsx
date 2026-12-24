@@ -1,59 +1,59 @@
-import Image from "next/image";
 import Reveal from "./Reveal";
+import Now from "./Now";
+import Setup from "./Setup";
 
-import PHOTO from "@/public/photo.webp";
+const inlineLink =
+  "text-foreground underline decoration-primary/50 underline-offset-4 transition-colors hover:text-primary";
 
 export default function About() {
   return (
-    <section id="about" className="py-24">
+    <section id="about" className="bg-secondary/60 py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <Reveal className="mb-12">
-          <span className="section-label">01 // whoami</span>
-          <h2 className="section-title mt-4">About me</h2>
+        <Reveal className="mb-10">
+          <h2 className="section-title">The rest of me</h2>
         </Reveal>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <Reveal
-            delay={0.1}
-            className="order-2 lg:order-1 space-y-6 text-muted-foreground text-lg leading-relaxed"
-          >
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <Reveal className="space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>
-              I&apos;m Miguel, a software engineer from Lisbon finishing an MSc in
-              Computer Science and Engineering at NOVA School of Science and Technology.
-              I&apos;ve been drawn to tech for as long as I can remember, mostly to how
-              things actually work under the hood, and what happens when they break.
+              The oldest project on my GitHub is{" "}
+              <a
+                href="https://github.com/miguelcollaco/FiveM-Simple-IP-Lock"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={inlineLink}
+              >
+                a small IP lock for FiveM servers
+              </a>
+              . I published it in 2021, a year before I started my degree. After that came
+              Discord bot libraries, a lot of web apps, and eventually a thesis. That
+              little script still has more stars than anything I&apos;ve made since.
             </p>
             <p>
-              Three areas keep pulling me back. Security, which is why I took the Systems
-              and Software Security minor. The web, which I&apos;ve built professionally at
-              In-Nova and Clearis. And distributed systems: getting machines to agree when
-              networks and clocks don&apos;t cooperate, from a multi-region uptime monitor
-              to a peer-to-peer watch party, and now a thesis that turns REST API
-              behaviour into TLA+ specifications.
+              What hooks me hasn&apos;t changed: how something works under the hood, and
+              what happens when it breaks. It&apos;s why I picked the security minor, and
+              why I like distributed systems, where the network and the clocks are both
+              out to get you.
             </p>
             <p>
-              Along the way I&apos;ve also learnt from the other side of the table, going
-              from developer to running a 30-person department at In-Nova and now its
-              finances.
+              At my desk I also run a 3D printer. It scratches the same itch as software:
+              you design something, hit run, and find out how wrong your assumptions were.
+              The difference is that you can hold the result.
             </p>
             <p>
-              Away from code: 3D printing, learning CAD, movies, music, games and the gym.
+              Away from it, I volunteer with Refood, which rescues surplus food and gets it to
+              people who need it. The rest is the gym, movies, music and games.
             </p>
           </Reveal>
 
-          <Reveal
-            delay={0.2}
-            className="h-5/6 w-full order-1 lg:order-2 lg:justify-self-end max-w-sm mx-auto relative"
-          >
-            <Image
-              src={PHOTO}
-              alt="Miguel Collaço"
-              sizes="(max-width: 1024px) 90vw, 384px"
-              className="h-full object-contain"
-            />
-            <div className="absolute bottom-0 left-0 right-0 h-16 bg-linear-to-t from-background" />
+          <Reveal delay={0.1}>
+            <Now />
           </Reveal>
         </div>
+
+        <Reveal className="mt-12">
+          <Setup />
+        </Reveal>
       </div>
     </section>
   );

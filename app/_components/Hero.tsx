@@ -1,38 +1,34 @@
-import { ArrowRight, FileText, Mail, MailOpen } from "lucide-react";
+import Image from "next/image";
+import { ArrowDown, FileText } from "lucide-react";
 import { Github, LinkedIn } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { NAME, EMAIL, GITHUB, LINKEDIN, CV } from "@/lib/site";
+import { GITHUB, LINKEDIN, CV } from "@/lib/site";
+import TileWall from "./TileWall";
 
-const iconLink =
-  "w-9 h-9 p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors";
+import PHOTO from "@/public/photo.webp";
+
+const iconLinks = [
+  { label: "GitHub", href: GITHUB, icon: Github },
+  { label: "LinkedIn", href: LINKEDIN, icon: LinkedIn },
+];
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative isolate min-h-screen flex items-center pt-20 pb-16 overflow-hidden">
-      <div aria-hidden className="hero-glow pointer-events-none absolute inset-0 -z-10" />
-      <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 -z-10" />
+    <section id="hero" className="pt-36 pb-16 md:pt-32 lg:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+        <div className="reveal-load">
+          <h1 className="text-5xl font-bold leading-none tracking-tight sm:text-6xl lg:text-7xl">
+            Miguel Collaço
+          </h1>
+          <p className="mt-5 max-w-md text-xl leading-snug text-muted-foreground text-balance md:text-2xl">
+            Software engineer in Lisbon. I build things, then find out how they break.
+          </p>
 
-      <div className="mx-auto w-full max-w-6xl px-6">
-        <div className="max-w-3xl space-y-8">
-          <div className="reveal-load space-y-5">
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight">
-              {NAME}
-            </h1>
-            <p className="max-w-2xl text-xl md:text-2xl text-muted-foreground leading-snug text-balance">
-              Software engineer in Lisbon, hooked on tech for as long as I can remember.
-              These days that means{" "}
-              <span className="text-foreground">cybersecurity, the web and distributed systems</span>.
-            </p>
-          </div>
-
-          <div
-            className="reveal-load flex flex-wrap items-center gap-3"
-            style={{ "--reveal-delay": "0.15s" } as React.CSSProperties}
-          >
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button asChild size="lg">
               <a href="#projects">
-                See what I build
-                <ArrowRight />
+                See what I&apos;ve built
+                <ArrowDown />
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="hover:bg-secondary hover:text-foreground">
@@ -41,32 +37,36 @@ export default function Hero() {
                 View CV
               </a>
             </Button>
-
-            <div className="flex items-center gap-1 sm:ml-3">
-              <a
-                href={GITHUB}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={iconLink}
-                aria-label="GitHub"
-              >
-                <Github className="h-full w-full" />
-              </a>
-              <a
-                href={LINKEDIN}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={iconLink}
-                aria-label="LinkedIn"
-              >
-                <LinkedIn className="h-full w-full" />
-              </a>
-              <a href={`mailto:${EMAIL}`} className={`group ${iconLink}`} aria-label="Email">
-                <Mail className="h-full w-full group-hover:hidden" />
-                <MailOpen className="h-full w-full hidden group-hover:block" />
-              </a>
+            <div className="flex items-center gap-1">
+              {iconLinks.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="size-10 rounded-md p-2.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                >
+                  <Icon className="size-5" />
+                </a>
+              ))}
             </div>
           </div>
+          <a href="#contact" className="text-link mt-6">
+            Open to work, say hello
+          </a>
+        </div>
+
+        <div className="mx-auto w-full max-w-md lg:max-w-none">
+          <TileWall>
+            <Image
+              src={PHOTO}
+              alt="Miguel Collaço"
+              preload
+              sizes="(max-width: 1024px) 340px, 380px"
+              className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto w-3/4 drop-shadow-[0_4px_12px_rgb(0_0_0/0.95)]"
+            />
+          </TileWall>
         </div>
       </div>
     </section>

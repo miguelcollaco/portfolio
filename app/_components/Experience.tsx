@@ -2,112 +2,116 @@ import { ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
 import { CV } from "@/lib/site";
 
-type Row = {
-  period: string;
-  role: string;
-  org: string;
-  summary: string;
-  kind?: "work" | "edu";
-};
+type Role = { title: string; period: string; summary: string };
+type Place = { org: string; about: string; roles: Role[] };
 
-// Newest first, by start date. One line each; the CV has the detail.
-const journey: Row[] = [
+// Grouped by place, most recent first. The CV has the full detail.
+const places: Place[] = [
   {
-    period: "Jul – Aug 2026",
-    role: "Software Engineering Intern",
     org: "Sky",
-    summary:
-      "Built a multi-agent LLM bot in Slack that posts daily device KPIs, and automated PS4 crash investigation that used to mean digging through a slow crash portal and two other platforms by hand.",
+    about: "Summer internship",
+    roles: [
+      {
+        title: "Software Engineering Intern",
+        period: "Jul – Aug 2026",
+        summary:
+          "When a PS4 app crashed, someone had to dig through a slow crash portal and two other platforms by hand. I automated that: it now pulls the data together and uses an LLM to suggest the likely cause and a fix. I also built a multi-agent Slack bot that posts device KPIs every day, and a nightly job that warns the team before certificates expire.",
+      },
+    ],
   },
   {
-    period: "Jun 2026 – now",
-    role: "Chief Financial Officer",
     org: "In-Nova",
-    summary:
-      "Budgets, forecasts, cash flow and treasury on the executive board, plus moving our hosting to a self-managed Dokploy VPS.",
+    about: "Student-run tech consultancy. I joined as a developer and kept getting handed bigger problems.",
+    roles: [
+      {
+        title: "Chief Financial Officer",
+        period: "Jun 2026 – now",
+        summary:
+          "Budgets, forecasts and cash flow. I'm still an engineer, so I also moved our project hosting to a VPS we run ourselves with Dokploy. It costs less, and members can deploy without asking anyone.",
+      },
+      {
+        title: "Projects Department Director",
+        period: "Jun 2025 – Jun 2026",
+        summary:
+          "Led 30 developers and project managers across about 10 projects at a time, and represented them on the board.",
+      },
+      {
+        title: "Developer & Project Manager",
+        period: "Apr 2024 – Jun 2025",
+        summary:
+          "Built web and mobile apps with Next.js and React Native in teams of four, and was the person clients and developers both talked to.",
+      },
+    ],
   },
   {
-    period: "Sep 2025 – Jun 2027",
-    role: "MSc Computer Science and Engineering",
-    org: "NOVA FCT",
-    summary: "Programming Languages and Software Systems, minor in Security. Thesis on TLA+ for REST APIs.",
-    kind: "edu",
-  },
-  {
-    period: "Jun 2025 – Jun 2026",
-    role: "Projects Department Director",
-    org: "In-Nova",
-    summary: "Ran a 30-person department of developers and project managers across about 10 concurrent projects.",
-  },
-  {
-    period: "Feb – Jul 2025",
-    role: "Fullstack Developer Intern",
     org: "Clearis",
-    summary: "Vue.js interfaces and faster MongoDB queries for a procurement platform used by GALP.",
+    about: "Procurement software",
+    roles: [
+      {
+        title: "Fullstack Developer Intern",
+        period: "Feb – Jul 2025",
+        summary:
+          "Worked on a platform used by GALP: Vue.js interfaces, Node.js behind them, and MongoDB queries that needed to be faster.",
+      },
+    ],
   },
   {
-    period: "Apr 2024 – Jun 2025",
-    role: "Developer & Project Manager",
-    org: "In-Nova",
-    summary: "Built web and mobile apps with Next.js and React Native, leading teams of four.",
-  },
-  {
-    period: "Sep 2022 – Jun 2025",
-    role: "BSc Computer Science and Engineering",
     org: "NOVA FCT",
-    summary: "Where it started.",
-    kind: "edu",
+    about: "Computer Science and Engineering",
+    roles: [
+      {
+        title: "MSc, minor in Systems and Software Security",
+        period: "Sep 2025 – Jun 2027",
+        summary: "Major in Programming Languages and Software Systems. Thesis on TLA+ specifications for REST APIs.",
+      },
+      {
+        title: "BSc",
+        period: "Sep 2022 – Jun 2025",
+        summary: "Where I learnt the theory behind the things I was already building.",
+      },
+    ],
   },
 ];
 
 export default function Experience() {
   return (
-    <section id="journey" className="py-24">
+    <section id="journey" className="py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <Reveal className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <span className="section-label">05 // journey</span>
-            <h2 className="section-title mt-4">Where I&apos;ve been</h2>
-          </div>
+        <Reveal className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="section-title">Where I&apos;ve worked and studied</h2>
           <a
             href={CV}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
+            className="text-link shrink-0"
           >
-            full details in my CV
-            <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            Full CV
+            <ArrowUpRight className="size-4" />
           </a>
         </Reveal>
 
-        <Reveal delay={0.1}>
-          <ol className="relative border-l border-border">
-            {journey.map((row) => (
-              <li key={`${row.org}-${row.role}`} className="relative pb-9 pl-7 last:pb-0">
-                <span
-                  aria-hidden
-                  className={
-                    row.kind === "edu"
-                      ? "absolute -left-[5px] top-1.5 size-[9px] rounded-full border-2 border-primary bg-background"
-                      : "absolute -left-[5px] top-1.5 size-[9px] rounded-full bg-primary"
-                  }
-                />
-                <div className="grid gap-1 md:grid-cols-[11rem_1fr] md:gap-6">
-                  <p className="font-mono text-sm tabular-nums text-muted-foreground">{row.period}</p>
-                  <div>
-                    <p className="font-medium">
-                      {row.role} <span className="text-muted-foreground">·</span>{" "}
-                      <span className="text-primary">{row.org}</span>
-                    </p>
-                    <p className="mt-1 max-w-2xl leading-relaxed text-muted-foreground">
-                      {row.summary}
-                    </p>
+        {places.map((place) => (
+          <Reveal
+            key={place.org}
+            className="grid gap-6 border-t py-8 md:grid-cols-[16rem_1fr] md:gap-12"
+          >
+            <div>
+              <h3 className="text-2xl font-semibold">{place.org}</h3>
+              <p className="mt-1 text-muted-foreground">{place.about}</p>
+            </div>
+            <ol className="space-y-7">
+              {place.roles.map((role) => (
+                <li key={role.title}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+                    <h4 className="text-lg font-medium">{role.title}</h4>
+                    <p className="text-sm tabular-nums text-muted-foreground">{role.period}</p>
                   </div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
+                  <p className="mt-1.5 max-w-2xl leading-relaxed text-muted-foreground">{role.summary}</p>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

@@ -255,12 +255,11 @@ export default function Contact() {
     <section id="contact" className="py-24">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal className="mb-12">
-          <span className="section-label">06 // contact</span>
-          <h2 className="section-title mt-4">Let&apos;s Connect</h2>
-          <p className="text-muted-foreground mt-4 max-w-2xl">
-            I&apos;m available now for full-time software engineering roles, part-time
-            positions, and internships. I&apos;m also always open to discussing Computer
-            Science projects, research collaborations, or technical inquiries.
+          <h2 className="section-title">Say hello</h2>
+          <p className="text-lg text-muted-foreground mt-3 max-w-2xl">
+            I&apos;m available now for full-time software engineering roles, part-time work
+            and internships. If you just want to talk about TLA+, a project of yours or a
+            print that failed, that&apos;s welcome too.
           </p>
         </Reveal>
 
@@ -277,7 +276,7 @@ export default function Contact() {
                   <div className="space-y-2">
                     <label
                       htmlFor="contact-name"
-                      className="text-xs font-medium text-muted-foreground uppercase tracking-wider"
+                      className="text-xs font-medium text-muted-foreground"
                     >
                       Full Name
                     </label>
@@ -300,7 +299,7 @@ export default function Contact() {
                   <div className="space-y-2">
                     <label
                       htmlFor="contact-email"
-                      className="text-xs font-medium text-muted-foreground uppercase tracking-wider"
+                      className="text-xs font-medium text-muted-foreground"
                     >
                       Email Address
                     </label>
@@ -332,7 +331,7 @@ export default function Contact() {
                 <div className="space-y-2">
                   <label
                     htmlFor="contact-message"
-                    className="text-xs font-medium text-muted-foreground uppercase tracking-wider"
+                    className="text-xs font-medium text-muted-foreground"
                   >
                     Message
                   </label>
@@ -413,7 +412,7 @@ export default function Contact() {
                     <MailOpen className="w-5 h-5 text-primary hidden group-hover:block" />
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider">
+                    <p className="text-xs text-muted-foreground">
                       Email me
                     </p>
                     <p className="font-medium break-all">{EMAIL}</p>
@@ -435,7 +434,7 @@ export default function Contact() {
                     <LinkedIn className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
+                    <p className="text-xs text-muted-foreground mb-1">
                       Connect
                     </p>
                     <p className="font-medium">LinkedIn</p>
@@ -451,7 +450,7 @@ export default function Contact() {
                     <Github className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
+                    <p className="text-xs text-muted-foreground mb-1">
                       Explore
                     </p>
                     <p className="font-medium">GitHub</p>
@@ -467,7 +466,7 @@ export default function Contact() {
                 </div>
                 <div className="flex gap-2 justify-between w-full">
                   <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
+                    <p className="text-xs text-muted-foreground mb-1">
                       Location
                     </p>
                     <div className="font-medium whitespace-normal">

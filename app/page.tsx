@@ -1,8 +1,6 @@
 import Navbar from "./_components/Navbar";
 import Hero from "./_components/Hero";
 import Projects from "./_components/Projects";
-import Now from "./_components/Now";
-import Setup from "./_components/Setup";
 import Experience from "./_components/Experience";
 import About from "./_components/About";
 import Contact from "./_components/Contact";
@@ -17,11 +15,9 @@ export default function Index() {
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <About />
         <Projects />
-        <Now />
-        <Setup />
         <Experience />
+        <About />
         <Contact />
       </main>
       <Footer />
