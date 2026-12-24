@@ -19,9 +19,9 @@ export default function Index() {
         <Hero />
         <About />
         <Projects />
+        <Experience />
         <Now />
         <Setup />
-        <Experience />
         <Contact />
       </main>
       <Footer />

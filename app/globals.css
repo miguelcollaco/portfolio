@@ -94,7 +94,7 @@ html {
   --secondary-foreground: 210 20% 98%;
 
   --muted: 220 14% 18%;
-  --muted-foreground: 215 16% 55%;
+  --muted-foreground: 215 16% 60%;
 
   --accent: 168 76% 42%;
   --accent-foreground: 220 20% 6%;
@@ -227,6 +227,23 @@ html {
       width 420ms cubic-bezier(0.34, 1.15, 0.64, 1),
       height 420ms cubic-bezier(0.34, 1.15, 0.64, 1),
       opacity 200ms ease-out;
+  }
+
+  /* Long-form text on the project pages. */
+  .post {
+    @apply space-y-6 text-lg leading-relaxed text-muted-foreground;
+  }
+  .post em {
+    @apply text-foreground;
+  }
+  .post p a {
+    @apply text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary;
+  }
+  .post :not(pre) > code {
+    @apply rounded bg-secondary px-1.5 py-0.5 font-mono text-[0.85em] text-foreground;
+  }
+  .post figcaption {
+    @apply mt-3 text-center text-sm;
   }
 
   .skill-badge {

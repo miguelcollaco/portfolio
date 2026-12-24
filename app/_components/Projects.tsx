@@ -1,4 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Github } from "@/components/icons";
 import Reveal from "./Reveal";
 import DriftDemo from "./DriftDemo";
@@ -15,6 +16,18 @@ function RepoLink({ href, label }: { href: string; label: string }) {
       {label}
       <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </a>
+  );
+}
+
+function PostLink({ slug }: { slug: string }) {
+  return (
+    <Link
+      href={`/projects/${slug}`}
+      className="group inline-flex items-center gap-2 font-mono text-sm text-primary underline-offset-4 hover:underline"
+    >
+      read more
+      <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+    </Link>
   );
 }
 
@@ -77,6 +90,7 @@ export default function Projects() {
                   tags={["TypeScript", "Cloudflare Workers", "Durable Objects", "D1", "React"]}
                 />
                 <div className="flex flex-wrap gap-x-6 gap-y-2">
+                  <PostLink slug="uptime-monitor" />
                   <RepoLink
                     href="https://github.com/miguelcollaco/uptime-monitor"
                     label="uptime-monitor"
@@ -172,10 +186,13 @@ export default function Projects() {
                 </div>
 
                 <Tags tags={["JavaScript", "WebRTC", "Nostr", "Browser extension"]} />
-                <RepoLink
-                  href="https://github.com/miguelcollaco/watch-party-for-stremio"
-                  label="watch-party-for-stremio"
-                />
+                <div className="flex flex-wrap gap-x-6 gap-y-2">
+                  <PostLink slug="watch-party-for-stremio" />
+                  <RepoLink
+                    href="https://github.com/miguelcollaco/watch-party-for-stremio"
+                    label="watch-party-for-stremio"
+                  />
+                </div>
               </div>
 
               <DriftDemo />
@@ -200,15 +217,18 @@ export default function Projects() {
                 </p>
 
                 <p className="leading-relaxed text-muted-foreground">
-                  I wrote the Rust side: the portal parser and the session layer, which
-                  keeps credentials in the OS keyring, logs back in silently when a
+                  I mostly work on the Rust side: extending the portal parser, and building
+                  the session layer, which keeps credentials in the OS keyring, logs back in silently when a
                   session expires, and runs under a strict CSP. I also built course-file
                   search and download, schedule export to PNG, and a good part of the
                   Vue interface.
                 </p>
 
                 <Tags tags={["Rust", "Tauri", "Vue.js", "TypeScript"]} />
-                <RepoLink href="https://github.com/miguelflor/FLIP" label="miguelflor/FLIP" />
+                <div className="flex flex-wrap gap-x-6 gap-y-2">
+                  <PostLink slug="flip" />
+                  <RepoLink href="https://github.com/miguelflor/FLIP" label="miguelflor/FLIP" />
+                </div>
               </div>
 
               {/* Before / after */}

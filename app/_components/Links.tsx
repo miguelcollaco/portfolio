@@ -102,29 +102,33 @@ export default function Links() {
 
         {/* Link cards */}
         <div className="mt-9 w-full flex flex-col gap-2.5">
-          {links.map((l, i) => (
-            <div
-              key={l.label}
-              className="reveal-load"
-              style={{ "--reveal-delay": `${0.38 + i * 0.07}s` } as React.CSSProperties}
-            >
-              <Link
-                href={l.href}
-                target={isExternal(l.href) ? "_blank" : undefined}
-                rel={isExternal(l.href) ? "noopener noreferrer" : undefined}
-                className="group flex items-center gap-3 rounded-lg border bg-card/60 p-3 backdrop-blur-sm card-hover-scale"
+          {links.map((l, i) => {
+            // next/link prefetches its target as a page, which 404s for the CV.
+            const Anchor = l.href === "/" ? Link : "a";
+            return (
+              <div
+                key={l.label}
+                className="reveal-load"
+                style={{ "--reveal-delay": `${0.38 + i * 0.07}s` } as React.CSSProperties}
               >
-                <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/10 transition-colors group-hover:bg-primary/15">
-                  <l.icon className="w-4 h-4 text-primary" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-sm font-semibold leading-tight">{l.label}</span>
-                  <span className="text-xs text-muted-foreground">{l.description}</span>
-                </div>
-                <ArrowUpRight className="ml-auto w-4 h-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
-              </Link>
-            </div>
-          ))}
+                <Anchor
+                  href={l.href}
+                  target={isExternal(l.href) ? "_blank" : undefined}
+                  rel={isExternal(l.href) ? "noopener noreferrer" : undefined}
+                  className="group flex items-center gap-3 rounded-lg border bg-card/60 p-3 backdrop-blur-sm card-hover-scale"
+                >
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/10 transition-colors group-hover:bg-primary/15">
+                    <l.icon className="w-4 h-4 text-primary" />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-sm font-semibold leading-tight">{l.label}</span>
+                    <span className="text-xs text-muted-foreground">{l.description}</span>
+                  </div>
+                  <ArrowUpRight className="ml-auto w-4 h-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
+                </Anchor>
+              </div>
+            );
+          })}
         </div>
       </div>
 

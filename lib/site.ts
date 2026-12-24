@@ -6,4 +6,4 @@ export const LINKEDIN = "https://www.linkedin.com/in/miguelcollaco";
 export const CV = "/Miguel_Collaco_CV.pdf";
 export const TAGLINE = "Software engineer in Lisbon, drawn to cybersecurity, the web and distributed systems";
 export const DESCRIPTION =
-  "Software engineer and MSc student at NOVA FCT in Lisbon, drawn to cybersecurity, the web and distributed systems: multi-region uptime checks, peer-to-peer watch parties, and a thesis on TLA+ for REST APIs.";
+  "Software engineer and MSc student at NOVA FCT in Lisbon, drawn to cybersecurity, the web and distributed systems. Previously at Sky.";

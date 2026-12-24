@@ -258,9 +258,8 @@ export default function Contact() {
           <span className="section-label">06 // contact</span>
           <h2 className="section-title mt-4">Let&apos;s Connect</h2>
           <p className="text-muted-foreground mt-4 max-w-2xl">
-            I&apos;m available now for full-time software engineering roles, part-time
-            positions, and internships. I&apos;m also always open to discussing Computer
-            Science projects, research collaborations, or technical inquiries.
+            I&apos;m available for work, full-time or as an intern. I&apos;m also always
+            happy to talk about projects, research, or something you read here.
           </p>
         </Reveal>
 

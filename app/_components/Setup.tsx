@@ -89,7 +89,7 @@ export default function Setup() {
     <section id="setup" className="py-24">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal className="mb-12">
-          <span className="section-label">04 // setup</span>
+          <span className="section-label">05 // setup</span>
           <h2 className="section-title mt-4">Desk &amp; workshop</h2>
         </Reveal>
 

@@ -15,12 +15,19 @@ export default function Hero() {
       <div className="mx-auto w-full max-w-6xl px-6">
         <div className="max-w-3xl space-y-8">
           <div className="reveal-load space-y-5">
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2.5 rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5 text-sm text-foreground transition-colors hover:border-primary/60"
+            >
+              <span aria-hidden className="size-2 rounded-full bg-primary" />
+              Available for full-time roles and internships
+            </a>
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight">
               {NAME}
             </h1>
             <p className="max-w-2xl text-xl md:text-2xl text-muted-foreground leading-snug text-balance">
-              Software engineer in Lisbon, hooked on tech for as long as I can remember.
-              These days that means{" "}
+              Software engineer in Lisbon, finishing an MSc at NOVA. Most recently at Sky,
+              and hooked on{" "}
               <span className="text-foreground">cybersecurity, the web and distributed systems</span>.
             </p>
           </div>

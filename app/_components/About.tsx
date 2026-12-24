@@ -32,9 +32,10 @@ export default function About() {
               behaviour into TLA+ specifications.
             </p>
             <p>
-              Along the way I&apos;ve also learnt from the other side of the table, going
-              from developer to running a 30-person department at In-Nova and now its
-              finances.
+              Most recently I interned at Sky, where I built a multi-agent LLM chatbot for
+              Slack and automated PS4 crash investigation. Along the way I&apos;ve also
+              learnt from the other side of the table, going from developer to running a
+              30-person department at In-Nova and now its finances.
             </p>
             <p>
               Away from code: 3D printing, learning CAD, movies, music, games and the gym.

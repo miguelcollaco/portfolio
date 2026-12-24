@@ -278,7 +278,7 @@ export default function DriftDemo() {
       </svg>
       <div className="mt-1 flex justify-between font-mono text-[11px] text-muted-foreground">
         <span>drift over time</span>
-        <span className="text-destructive/80">- - seek at ±{SEEK_THRESHOLD} s</span>
+        <span className="text-destructive">- - seek at ±{SEEK_THRESHOLD} s</span>
       </div>
 
       {/* Readout */}

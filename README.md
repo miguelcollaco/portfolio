@@ -21,7 +21,8 @@ Vercel's CDN and the OG image generator.
 
 | Route | Description |
 |---|---|
-| `/` | Portfolio — hero, about, experience, expertise, contact |
+| `/` | Portfolio — hero, about, projects, journey, now, setup, contact |
+| `/projects/[slug]` | A page per project; metadata in `lib/projects.ts`, text in `app/projects/_posts/` |
 | `/links` | Link-in-bio page |
 | `/opengraph-image` | Generated 1200×630 social card |
 | `/sitemap.xml`, `/robots.txt` | Generated from `app/sitemap.ts` and `app/robots.ts` |

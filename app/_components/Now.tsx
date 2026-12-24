@@ -32,7 +32,7 @@ export default function Now() {
     <section id="now" className="py-24">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal className="mb-12">
-          <span className="section-label">03 // now</span>
+          <span className="section-label">04 // now</span>
           <h2 className="section-title mt-4">What I&apos;m up to</h2>
         </Reveal>
 
