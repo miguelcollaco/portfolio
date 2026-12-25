@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 /*
  * A small simulation of how Watch Party keeps two players in sync: small gaps
@@ -78,14 +78,6 @@ function advance(sim: Sim, dt: number) {
   }
 }
 
-/** Runs the simulation until the peers settle, for reduced-motion visitors. */
-function settle(sim: Sim) {
-  for (let t = 0; t < 60; t += SAMPLE_EVERY) {
-    advance(sim, SAMPLE_EVERY);
-    if (Math.abs(sim.peer - sim.host) <= DEADBAND && sim.rate === 1 && t > 2) break;
-  }
-}
-
 function formatTime(seconds: number) {
   const s = ((seconds % VIDEO_LENGTH) + VIDEO_LENGTH) % VIDEO_LENGTH;
   const mm = Math.floor(s / 60).toString().padStart(2, "0");
@@ -99,14 +91,6 @@ function formatSigned(value: number, digits: number) {
   if (Number(fixed) === 0) return (0).toFixed(digits);
   return value > 0 ? `+${fixed}` : fixed.replace("-", "−");
 }
-
-const subscribeReducedMotion = (onChange: () => void) => {
-  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-  mq.addEventListener("change", onChange);
-  return () => mq.removeEventListener("change", onChange);
-};
-const getReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const getReducedMotionServer = () => false;
 
 type View = { host: number; peer: number; rate: number; seeks: number; history: number[] };
 
@@ -133,12 +117,6 @@ export default function DriftDemo() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [sim, setView] = useState<View>(() => toView(initialSim()));
   const [visible, setVisible] = useState(false);
-  const reducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotion,
-    getReducedMotionServer,
-  );
-
   const rerender = useCallback(() => setView(toView(simRef.current)), []);
 
   // Only animate while on screen.
@@ -151,11 +129,6 @@ export default function DriftDemo() {
   }, []);
 
   useEffect(() => {
-    if (reducedMotion) {
-      settle(simRef.current);
-      rerender();
-      return;
-    }
     if (!visible) return;
 
     let raf = 0;
@@ -172,7 +145,7 @@ export default function DriftDemo() {
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [visible, reducedMotion, rerender]);
+  }, [visible, rerender]);
 
   const lag = useCallback(
     (seconds: number) => {
@@ -181,10 +154,9 @@ export default function DriftDemo() {
       live.sinceCheck = 0;
       live.history.push(live.peer - live.host);
       if (live.history.length > HISTORY) live.history.shift();
-      if (reducedMotion) settle(live);
       rerender();
     },
-    [reducedMotion, rerender],
+    [rerender],
   );
 
   const drift = sim.peer - sim.host;
@@ -209,7 +181,7 @@ export default function DriftDemo() {
     <div ref={rootRef} className="flex flex-col rounded-lg border bg-card p-4 sm:p-5">
       <div className="flex items-center justify-between gap-3 font-mono text-xs text-muted-foreground">
         <span>sync.simulate()</span>
-        <span>{reducedMotion ? "settled instantly" : `${SPEEDUP}× speed`}</span>
+        <span>{SPEEDUP}× speed</span>
       </div>
 
       {/* Two players */}
