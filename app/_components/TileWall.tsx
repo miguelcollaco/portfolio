@@ -12,7 +12,7 @@ const ROUND_MS = 130;
 const DELIVERY_RATE = 0.65;
 
 // How long the wall rests on a pattern before a random tile starts the next one.
-const REST_MS = 15000;
+const REST_MS = 7000;
 
 // Quarter turns that bring four tiles together into one motif.
 const BASE_TURN = [
