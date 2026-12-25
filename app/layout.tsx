@@ -62,11 +62,10 @@ export const metadata: Metadata = {
 };
 
 const personJsonLd = {
-  "@context": "https://schema.org",
   "@type": "Person",
   name: NAME,
   url: SITE_URL,
-  image: `${SITE_URL}/opengraph-image.jpg`,
+  image: `${SITE_URL}/photo.webp`,
   jobTitle: "Software Engineer",
   description: TAGLINE,
   address: {
@@ -103,6 +102,13 @@ const personJsonLd = {
   sameAs: [GITHUB, LINKEDIN],
 };
 
+const profileJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: SITE_URL,
+  mainEntity: personJsonLd,
+};
+
 /**
  * Runs before first paint so light-mode visitors never see a flash of the
  * dark theme, and marks the document as JS-capable so CSS can safely hide
@@ -122,7 +128,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: bootstrapScript }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }}
         />
       </head>
       <body

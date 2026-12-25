@@ -53,7 +53,7 @@ export default function Hero() {
             </div>
           </div>
           <a href="#contact" className="text-link mt-6">
-            Open to work, say hello
+            Available for full-time roles and internships
           </a>
         </div>
 

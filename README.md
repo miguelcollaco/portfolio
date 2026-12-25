@@ -22,6 +22,7 @@ Vercel's CDN.
 | Route | Description |
 |---|---|
 | `/` | Portfolio — hero, projects, experience, about, contact |
+| `/projects/[slug]` | A page per project; metadata in `lib/projects.ts`, text in `app/projects/_posts/` |
 | `/links` | Link-in-bio page |
 | `/opengraph-image.jpg` | 1200×630 social card |
 | `/sitemap.xml`, `/robots.txt` | Generated from `app/sitemap.ts` and `app/robots.ts` |

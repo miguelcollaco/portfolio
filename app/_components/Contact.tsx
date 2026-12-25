@@ -257,8 +257,8 @@ export default function Contact() {
         <Reveal className="mb-12">
           <h2 className="section-title">Say hello</h2>
           <p className="text-lg text-muted-foreground mt-3 max-w-2xl">
-            I&apos;m available now for full-time software engineering roles, part-time work
-            and internships. If you just want to talk about TLA+, a project of yours or a
+            I&apos;m available now for full-time software engineering roles and
+            internships. If you just want to talk about TLA+, a project of yours or a
             print that failed, that&apos;s welcome too.
           </p>
         </Reveal>

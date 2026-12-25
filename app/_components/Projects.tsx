@@ -1,10 +1,13 @@
 import type { ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
 import DriftDemo from "./DriftDemo";
 import VoteDemo from "./VoteDemo";
 
 type ProjectProps = {
+  /** Its page under /projects, see lib/projects.ts. */
+  slug: string;
   title: string;
   tagline: string;
   tech: string;
@@ -13,7 +16,7 @@ type ProjectProps = {
   children: ReactNode;
 };
 
-function Project({ title, tagline, tech, links, demo, children }: ProjectProps) {
+function Project({ slug, title, tagline, tech, links, demo, children }: ProjectProps) {
   return (
     <Reveal className="grid gap-8 border-t py-12 lg:grid-cols-2 lg:gap-16">
       <div>
@@ -25,6 +28,10 @@ function Project({ title, tagline, tech, links, demo, children }: ProjectProps) 
           {tech}
         </p>
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+          <Link href={`/projects/${slug}`} aria-label={`Read the story of ${title}`} className="text-link">
+            Read the story
+            <ArrowRight className="size-4" />
+          </Link>
           {links.map((link) => (
             <a
               key={link.href}
@@ -81,6 +88,7 @@ export default function Projects() {
         </Reveal>
 
         <Project
+          slug="uptime-monitor"
           title="Uptime Monitor"
           tagline="It tells me when my sites go down, and stays quiet when they don't."
           tech="TypeScript, Cloudflare Workers, Durable Objects, D1 and React"
@@ -104,6 +112,7 @@ export default function Projects() {
         </Project>
 
         <Project
+          slug="watch-party-for-stremio"
           title="Watch Party for Stremio"
           tagline="Movie night with friends who aren't in the room."
           tech="JavaScript, WebRTC and Nostr"
@@ -124,6 +133,7 @@ export default function Projects() {
         </Project>
 
         <Project
+          slug="flip"
           title="FLIP"
           tagline="Checking my schedule took minutes. Now it takes 5 seconds."
           tech="Rust, Tauri, Vue.js and TypeScript"

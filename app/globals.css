@@ -211,6 +211,23 @@ section[id] {
       opacity 200ms ease-out;
   }
 
+  /* Long-form text on the project pages. */
+  .post {
+    @apply space-y-6 text-lg leading-relaxed text-muted-foreground;
+  }
+  .post em {
+    @apply text-foreground;
+  }
+  .post p a {
+    @apply text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary;
+  }
+  .post :not(pre) > code {
+    @apply rounded bg-secondary px-1.5 py-0.5 font-mono text-[0.85em] text-foreground;
+  }
+  .post figcaption {
+    @apply mt-3 text-center text-sm;
+  }
+
   .skill-badge {
     @apply px-3 py-1.5 text-sm font-medium bg-secondary border border-border rounded-lg text-muted-foreground;
   }
