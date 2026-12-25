@@ -44,24 +44,25 @@ function Project({ title, tagline, tech, links, demo, children }: ProjectProps) 
   );
 }
 
-function ClicksChart() {
+function TimeChart() {
   return (
     <div className="self-center rounded-lg border bg-card p-5">
-      <p className="text-sm text-muted-foreground">Clicks to find one thing</p>
+      <p className="text-sm text-muted-foreground">Time to check your schedule</p>
       {[
-        { name: "Student portal", label: "20+", clicks: 20, color: "bg-destructive/60" },
-        { name: "FLIP", label: "1", clicks: 1, color: "bg-primary" },
+        { name: "Student portal", label: "2–5 min", seconds: 300, color: "bg-destructive/60" },
+        { name: "FLIP", label: "about 5 s", seconds: 5, color: "bg-primary" },
       ].map((row) => (
         <div key={row.name} className="mt-5">
           <div className="flex items-baseline justify-between">
             <span className="font-medium">{row.name}</span>
             <span className="text-2xl font-semibold tabular-nums">{row.label}</span>
           </div>
-          <div className="mt-2 grid grid-cols-[repeat(20,1fr)] gap-1" aria-hidden>
-            {Array.from({ length: row.clicks }, (_, i) => (
-              <span key={i} className={`h-7 rounded-xs ${row.color}`} />
-            ))}
-          </div>
+          {/* Drawn to scale against the slowest check. */}
+          <div
+            aria-hidden
+            className={`mt-2 h-7 rounded-xs ${row.color}`}
+            style={{ width: `${(row.seconds / 300) * 100}%` }}
+          />
         </div>
       ))}
     </div>
@@ -124,10 +125,10 @@ export default function Projects() {
 
         <Project
           title="FLIP"
-          tagline="Our student portal took 20 clicks. This takes one."
+          tagline="Checking my schedule took minutes. Now it takes 5 seconds."
           tech="Rust, Tauri, Vue.js and TypeScript"
           links={[{ label: "Code", href: "https://github.com/miguelflor/FLIP" }]}
-          demo={<ClicksChart />}
+          demo={<TimeChart />}
         >
           <p>
             A desktop app I co-built for NOVA students. It gets you straight

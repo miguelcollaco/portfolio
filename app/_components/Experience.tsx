@@ -15,19 +15,19 @@ const places: Place[] = [
         title: "Software Engineering Intern",
         period: "Jul – Aug 2026",
         summary:
-          "When a PS4 app crashed, someone had to dig through a slow crash portal and two other platforms by hand. I automated that: it now pulls the data together and uses an LLM to suggest the likely cause and a fix. I also built a multi-agent Slack bot that posts device KPIs every day, and a nightly job that warns the team before certificates expire.",
+          "When a PS4 app crashed, someone had to dig through a slow crash portal and two other platforms by hand. I built a tool that pulls the data together and uses an LLM to suggest the likely cause and a fix, which took an investigation from about 15 minutes to 1. I also built a multi-agent Slack bot that sends a team of 8 their device KPIs every day.",
       },
     ],
   },
   {
     org: "In-Nova",
-    about: "Student-run tech consultancy. I joined as a developer and kept getting handed bigger problems.",
+    about: "Non-profit tech consultancy run by students. I joined as a developer and kept getting handed bigger problems.",
     roles: [
       {
         title: "Chief Financial Officer",
         period: "Jun 2026 – now",
         summary:
-          "Budgets, forecasts and cash flow. I'm still an engineer, so I also moved our project hosting to a VPS we run ourselves with Dokploy. It costs less, and members can deploy without asking anyone.",
+          "Budgets, forecasts and cash flow. I'm still an engineer, so I also moved our project hosting to a VPS we run ourselves with Dokploy. We used to pay up to €50 a month for one website. Now 8 projects cost about €21.",
       },
       {
         title: "Projects Department Director",
@@ -48,10 +48,10 @@ const places: Place[] = [
     about: "Procurement software",
     roles: [
       {
-        title: "Fullstack Developer Intern",
+        title: "Full-stack Developer Intern",
         period: "Feb – Jul 2025",
         summary:
-          "Worked on a platform used by GALP: Vue.js interfaces, Node.js behind them, and MongoDB queries that needed to be faster.",
+          "Worked on a platform used by GALP: Vue.js interfaces, Node.js behind them, and a MongoDB query I took from up to 3 minutes to about 30 seconds.",
       },
     ],
   },
@@ -66,7 +66,7 @@ const places: Place[] = [
       },
       {
         title: "BSc",
-        period: "Sep 2022 – Jun 2025",
+        period: "Sep 2022 – Jul 2025",
         summary: "Where I learnt the theory behind the things I was already building.",
       },
     ],
