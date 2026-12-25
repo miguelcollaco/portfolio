@@ -257,7 +257,8 @@ section[id] {
     scroll-behavior: auto;
   }
 
-  *,
+  /* The tile wall moves for everyone, on purpose. */
+  *:not(.tile),
   *::before,
   *::after {
     animation: none !important;

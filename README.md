@@ -84,6 +84,5 @@ form.
 ## License
 
 Code is free to reference. Content, photo, CV, and branding are not.
-`diamond.webp` and `graca.webp` in `public/tiles/` are cropped from photos on Wikimedia
-Commons and stay under CC BY-SA 4.0; sources are linked in the site footer. The camellia
-tiles are public domain.
+The tiles in `public/tiles/` are cropped from photos on Wikimedia Commons and keep their
+own licenses, listed in `public/tiles/CREDITS.md`.
